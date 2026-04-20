@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Institute of Technology</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700;800&family=Outfit:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --maroon: #7b1c2e;
+      --maroon-dark: #5a1220;
+      --maroon-deep: #3d0b18;
+      --maroon-light: #a8364c;
+      --maroon-pale: #f7eaed;
+      --maroon-subtle: #f0d6db;
+      --white: #ffffff;
+      --off-white: #fdfaf8;
+      --cream: #f9f4f1;
+      --text: #1e0a0e;
+      --muted: #7a5560;
+      --border: #e8d0d5;
+      --card: #ffffff;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      color: var(--text);
+      background: var(--off-white);
+      overflow-x: hidden
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: var(--maroon-deep);
+      padding: 0 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07)
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none
+    }
+
+    .logo-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(255, 255, 255, 0.2)
+    }
+
+    .logo-crest-inner {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 800;
+      color: var(--maroon-deep);
+      font-size: 20px
+    }
+
+    .logo-text {
+      color: var(--white);
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.2
+    }
+
+    .logo-sub {
+      font-size: 0.62rem;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 400
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.72);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s
+    }
+
+    .nav-links a:hover {
+      color: var(--white)
+    }
+
+    .nav-cta {
+      background: var(--white);
+      color: var(--maroon-deep);
+      padding: 9px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: all 0.2s
+    }
+
+    .nav-cta:hover {
+      background: var(--maroon-pale);
+      transform: translateY(-1px)
+    }
+
+    .ticker-wrap {
+      background: var(--maroon);
+      padding: 9px 0;
+      overflow: hidden;
+      margin-top: 66px
+    }
+
+    .ticker-inner {
+      display: flex;
+      align-items: center
+    }
+
+    .ticker-label {
+      background: var(--maroon-deep);
+      color: rgba(255, 255, 255, 0.9);
+      padding: 3px 18px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border-right: 1px solid rgba(255, 255, 255, 0.15)
+    }
+
+    .ticker-track {
+      overflow: hidden;
+      flex: 1
+    }
+
+    .ticker-content {
+      display: inline-flex;
+      animation: ticker 32s linear infinite;
+      white-space: nowrap
+    }
+
+    .ticker-content span {
+      padding: 0 3rem;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 500
+    }
+
+    .ticker-content span::before {
+      content: '◆';
+      margin-right: 0.75rem;
+      opacity: 0.5;
+      font-size: 0.6rem
+    }
+
+    @keyframes ticker {
+      0% {
+        transform: translateX(0)
+      }
+
+      100% {
+        transform: translateX(-50%)
+      }
+    }
+
+    .hero {
+      min-height: 92vh;
+      background: var(--maroon-deep);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: radial-gradient(circle, var(--white) 1px, transparent 1px);
+      background-size: 32px 32px
+    }
+
+    .hero-stripe {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 42%;
+      background: var(--maroon);
+      clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%)
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.35)
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5vw, 4.8rem);
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      font-weight: 700
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.5)
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.75;
+      max-width: 460px;
+      margin-bottom: 2.5rem;
+      font-weight: 300
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--maroon-deep);
+      padding: 13px 30px;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-size: 0.9rem
+    }
+
+    .btn-white:hover {
+      background: var(--maroon-pale);
+      transform: translateY(-1px)
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 13px 30px;
+      border-radius: 6px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-size: 0.9rem
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, 0.6);
+      color: var(--white)
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem
+    }
+
+    .stat-card .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      color: var(--white);
+      font-weight: 700;
+      line-height: 1
+    }
+
+    .stat-card .lbl {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 2px
+    }
+
+    .stat-card .icon {
+      font-size: 1.8rem;
+      opacity: 0.7
+    }
+
+    .hero-bottom-bar {
+      background: var(--maroon);
+      padding: 1rem 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06)
+    }
+
+    .hero-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .bar-item {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 500
+    }
+
+    .bar-item strong {
+      color: rgba(255, 255, 255, 0.85)
+    }
+
+    .bar-sep {
+      color: rgba(255, 255, 255, 0.15)
+    }
+
+    section {
+      padding: 5rem 2rem
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto
+    }
+
+    .s-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      font-weight: 600;
+      margin-bottom: 0.75rem
+    }
+
+    .s-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      color: var(--maroon-deep);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      font-weight: 700
+    }
+
+    .s-sub {
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 3rem;
+      font-size: 0.95rem
+    }
+
+    .section-alt {
+      background: var(--cream)
+    }
+
+    .section-maroon {
+      background: var(--maroon-deep)
+    }
+
+    .about-strip {
+      background: var(--maroon);
+      padding: 2.5rem 2rem
+    }
+
+    .about-strip-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem
+    }
+
+    .about-item {
+      text-align: center
+    }
+
+    .about-item .av {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      color: var(--white);
+      font-weight: 700
+    }
+
+    .about-item .al {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px
+    }
+
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.25rem
+    }
+
+    .dept-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer
+    }
+
+    .dept-card::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--maroon);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.3s
+    }
+
+    .dept-card:hover::after {
+      transform: scaleY(1)
+    }
+
+    .dept-card:hover {
+      border-color: var(--maroon-light);
+      box-shadow: 0 10px 36px rgba(123, 28, 46, 0.09);
+      transform: translateY(-2px)
+    }
+
+    .dept-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem
+    }
+
+    .dept-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--maroon-deep);
+      margin-bottom: 0.4rem
+    }
+
+    .dept-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 0.9rem
+    }
+
+    .dept-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.76rem;
+      color: var(--muted)
+    }
+
+    .adm-wrap {
+      background: var(--maroon-deep);
+      border-radius: 14px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr
+    }
+
+    .adm-left {
+      padding: 3rem
+    }
+
+    .adm-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+      font-weight: 700
+    }
+
+    .adm-left p {
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.75;
+      font-size: 0.9rem;
+      margin-bottom: 2rem
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem
+    }
+
+    .step {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start
+    }
+
+    .step-n {
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      background: var(--maroon);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.15)
+    }
+
+    .step h4 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 2px
+    }
+
+    .step p {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.4)
+    }
+
+    .adm-right {
+      background: #2a0710;
+      padding: 3rem
+    }
+
+    .adm-right h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--white);
+      margin-bottom: 1.5rem
+    }
+
+    .fg {
+      margin-bottom: 1rem
+    }
+
+    .fg label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.38);
+      margin-bottom: 5px
+    }
+
+    .fg input,
+    .fg select {
+      width: 100%;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 7px;
+      color: var(--white);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s
+    }
+
+    .fg input:focus,
+    .fg select:focus {
+      border-color: var(--maroon-light)
+    }
+
+    .fg select option {
+      background: #2a0710
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 12px;
+      background: var(--white);
+      color: var(--maroon-deep);
+      border: none;
+      border-radius: 7px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s
+    }
+
+    .submit-btn:hover {
+      background: var(--maroon-pale);
+      transform: translateY(-1px)
+    }
+
+    .faculty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1.25rem
+    }
+
+    .fc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.2s
+    }
+
+    .fc:hover {
+      border-color: var(--maroon-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(123, 28, 46, 0.09)
+    }
+
+    .fc-av {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700
+    }
+
+    .fc h4 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--maroon-deep);
+      margin-bottom: 3px
+    }
+
+    .fc .role {
+      font-size: 0.78rem;
+      color: var(--maroon);
+      font-weight: 500;
+      margin-bottom: 5px
+    }
+
+    .fc .tag {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: var(--maroon-pale);
+      padding: 3px 10px;
+      border-radius: 100px;
+      display: inline-block
+    }
+
+    .pl-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 3rem
+    }
+
+    .pl-stat {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center
+    }
+
+    .pl-stat .val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      color: var(--white);
+      font-weight: 700
+    }
+
+    .pl-stat .key {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 5px
+    }
+
+    .company-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 7px;
+      padding: 9px 18px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.7);
+      transition: all 0.2s;
+      cursor: default
+    }
+
+    .chip:hover {
+      background: rgba(255, 255, 255, 0.13);
+      color: var(--white)
+    }
+
+    .ev-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start
+    }
+
+    .ev-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem
+    }
+
+    .ev-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.35rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      transition: all 0.2s
+    }
+
+    .ev-item:hover {
+      border-color: var(--maroon-light);
+      box-shadow: 0 6px 20px rgba(123, 28, 46, 0.08)
+    }
+
+    .ev-date {
+      text-align: center;
+      min-width: 48px;
+      background: var(--maroon-deep);
+      border-radius: 7px;
+      padding: 7px 8px
+    }
+
+    .ev-date .day {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--white);
+      line-height: 1;
+      font-weight: 700
+    }
+
+    .ev-date .mon {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgba(255, 255, 255, 0.4)
+    }
+
+    .ev-info h4 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--maroon-deep);
+      margin-bottom: 2px
+    }
+
+    .ev-info p {
+      font-size: 0.78rem;
+      color: var(--muted)
+    }
+
+    .ev-tag {
+      margin-left: auto;
+      font-size: 0.7rem;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-weight: 600;
+      white-space: nowrap
+    }
+
+    .t-tech {
+      background: #e8f0fb;
+      color: #2055b8
+    }
+
+    .t-cult {
+      background: #fef3e2;
+      color: #b45309
+    }
+
+    .t-sport {
+      background: #ecfdf5;
+      color: #047857
+    }
+
+    .t-place {
+      background: var(--maroon-pale);
+      color: var(--maroon)
+    }
+
+    .nb {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem
+    }
+
+    .nb h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--maroon-deep);
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .nb h3 .badge {
+      background: var(--maroon);
+      color: var(--white);
+      font-size: 0.67rem;
+      padding: 2px 8px;
+      border-radius: 100px
+    }
+
+    .ni {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--cream);
+      display: flex;
+      gap: 9px;
+      align-items: flex-start
+    }
+
+    .ni:last-child {
+      border-bottom: none
+    }
+
+    .ni-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0
+    }
+
+    .ni p {
+      font-size: 0.81rem;
+      color: var(--text);
+      line-height: 1.45
+    }
+
+    .ni .nd {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px
+    }
+
+    .fac-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.1rem
+    }
+
+    .fac-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: all 0.2s
+    }
+
+    .fac-card:hover {
+      border-color: var(--maroon-light);
+      background: var(--maroon-pale)
+    }
+
+    .fac-icon {
+      font-size: 1.3rem;
+      margin-top: 1px
+    }
+
+    .fac-card h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--maroon-deep);
+      margin-bottom: 2px
+    }
+
+    .fac-card p {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.4
+    }
+
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 180px 180px;
+      gap: 10px
+    }
+
+    .gi {
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--maroon-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative
+    }
+
+    .gi.tall {
+      grid-row: span 2
+    }
+
+    .gi.wide {
+      grid-column: span 2
+    }
+
+    .gi-emoji {
+      font-size: 2.5rem;
+      opacity: 0.5
+    }
+
+    .gi-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(61, 11, 24, 0.72));
+      padding: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--white);
+      font-weight: 500
+    }
+
+    footer {
+      background: var(--maroon-deep);
+      color: var(--white);
+      padding: 4rem 2rem 2rem
+    }
+
+    .f-inner {
+      max-width: 1200px;
+      margin: 0 auto
+    }
+
+    .f-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem
+    }
+
+    .f-brand .ft {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: var(--white);
+      font-weight: 700;
+      display: block
+    }
+
+    .f-brand .fs {
+      font-size: 0.65rem;
+      color: rgba(255, 255, 255, 0.3);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 4px;
+      display: block
+    }
+
+    .f-brand p {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.35);
+      line-height: 1.75;
+      margin-top: 1rem
+    }
+
+    .fc-col h5 {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+      margin-bottom: 1.1rem
+    }
+
+    .fc-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem
+    }
+
+    .fc-col ul li a {
+      font-size: 0.83rem;
+      color: rgba(255, 255, 255, 0.42);
+      text-decoration: none;
+      transition: color 0.2s
+    }
+
+    .fc-col ul li a:hover {
+      color: var(--white)
+    }
+
+    .f-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem
+    }
+
+    .f-bottom p {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.25)
+    }
+
+    .accreds {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap
+    }
+
+    .accred {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 5px;
+      padding: 3px 11px;
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.38);
+      font-weight: 600;
+      letter-spacing: 0.06em
+    }
+
+    /* CHATBOT */
+    .cb-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      width: 60px;
+      height: 60px;
+      background: var(--maroon);
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 24px rgba(123, 28, 46, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s
+    }
+
+    .cb-btn:hover {
+      transform: scale(1.1);
+      background: var(--maroon-light)
+    }
+
+    .cb-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: var(--white)
+    }
+
+    .cb-pulse {
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 2px solid var(--maroon-light);
+      animation: cbpulse 2.2s ease-out infinite;
+      pointer-events: none
+    }
+
+    .cb-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 20px;
+      height: 20px;
+      background: #ef4444;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #fff;
+      font-weight: 700;
+      border: 2px solid var(--off-white)
+    }
+
+    @keyframes cbpulse {
+      0% {
+        opacity: 0.8;
+        transform: scale(1)
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(1.6)
+      }
+    }
+
+    .cw {
+      position: fixed;
+      bottom: 100px;
+      right: 28px;
+      width: 370px;
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(61, 11, 24, 0.22);
+      z-index: 999;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      max-height: 600px
+    }
+
+    .cw.open {
+      display: flex
+    }
+
+    .ch {
+      background: var(--maroon-deep);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .ch-av {
+      width: 40px;
+      height: 40px;
+      background: var(--maroon-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      flex-shrink: 0
+    }
+
+    .ch-info h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--white)
+    }
+
+    .ch-info p {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.42)
+    }
+
+    .ch-status {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: #22c55e;
+      border-radius: 50%;
+      margin-left: 5px;
+      vertical-align: middle
+    }
+
+    .ch-close {
+      margin-left: auto;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 20px;
+      line-height: 1;
+      padding: 0 0 0 8px
+    }
+
+    .ch-close:hover {
+      color: var(--white)
+    }
+
+    .cb-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: #faf7f7;
+      min-height: 260px;
+      max-height: 340px
+    }
+
+    .msg {
+      max-width: 83%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      line-height: 1.55
+    }
+
+    .msg.bot {
+      background: var(--white);
+      color: var(--text);
+      border-bottom-left-radius: 3px;
+      align-self: flex-start;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05)
+    }
+
+    .msg.user {
+      background: var(--maroon);
+      color: var(--white);
+      border-bottom-right-radius: 3px;
+      align-self: flex-end
+    }
+
+    .msg.typing {
+      background: var(--white);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      padding: 12px 16px
+    }
+
+    .dot-anim {
+      display: flex;
+      gap: 4px;
+      align-items: center
+    }
+
+    .dot-anim span {
+      width: 7px;
+      height: 7px;
+      background: var(--maroon-light);
+      border-radius: 50%;
+      animation: dotbounce 1.2s infinite
+    }
+
+    .dot-anim span:nth-child(2) {
+      animation-delay: 0.2s
+    }
+
+    .dot-anim span:nth-child(3) {
+      animation-delay: 0.4s
+    }
+
+    @keyframes dotbounce {
+
+      0%,
+      80%,
+      100% {
+        transform: translateY(0);
+        opacity: 0.4
+      }
+
+      40% {
+        transform: translateY(-6px);
+        opacity: 1
+      }
+    }
+
+    .qrs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0.6rem 1rem;
+      background: #faf7f7;
+      border-top: 1px solid var(--border)
+    }
+
+    .qr {
+      background: transparent;
+      border: 1px solid var(--maroon-light);
+      color: var(--maroon-deep);
+      padding: 5px 11px;
+      border-radius: 100px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      transition: all 0.2s
+    }
+
+    .qr:hover {
+      background: var(--maroon);
+      color: var(--white);
+      border-color: var(--maroon)
+    }
+
+    .ci-area {
+      padding: 0.75rem 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      background: var(--white)
+    }
+
+    .ci {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px 13px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.84rem;
+      outline: none;
+      color: var(--text);
+      background: var(--cream)
+    }
+
+    .ci:focus {
+      border-color: var(--maroon-light)
+    }
+
+    .cs {
+      background: var(--maroon);
+      border: none;
+      border-radius: 7px;
+      width: 38px;
+      height: 38px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+      flex-shrink: 0
+    }
+
+    .cs:hover {
+      background: var(--maroon-light)
+    }
+
+    .cs svg {
+      width: 15px;
+      height: 15px;
+      fill: var(--white)
+    }
+
+    .cpow {
+      text-align: center;
+      font-size: 0.68rem;
+      color: var(--muted);
+      padding: 6px;
+      border-top: 1px solid var(--border);
+      background: var(--white)
+    }
+
+    .cpow a {
+      color: var(--maroon);
+      text-decoration: none
+    }
+
+    @media(max-width:900px) {
+      .hero-content {
+        grid-template-columns: 1fr
+      }
+
+      .hero-right {
+        display: none
+      }
+
+      .adm-wrap,
+      .ev-grid {
+        grid-template-columns: 1fr
+      }
+
+      .pl-stats {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .gal-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .f-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .about-strip-inner {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .nav-links {
+        display: none
+      }
+
+      .cw {
+        width: calc(100vw - 32px);
+        right: 16px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-crest">
+          <div class="logo-crest-inner">A</div>
+        </div>
+        <div>
+          <div class="logo-text">Apex Institute of Technology</div>
+          <div class="logo-sub">Est. 2001 · NAAC A+ · AICTE Approved</div>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#departments">Departments</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+        <li><a href="#faculty">Faculty</a></li>
+        <li><a href="#placements">Placements</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+      </ul>
+      <a href="#admissions" class="nav-cta">Apply Now →</a>
+    </div>
+  </nav>
+
+  <div class="ticker-wrap">
+    <div class="ticker-inner">
+      <div class="ticker-label">📢 Latest</div>
+      <div class="ticker-track">
+        <div class="ticker-content">
+          <span>B.Tech Admissions 2025–26 Open — Apply before March 31</span>
+          <span>Campus Placement Drive: TCS, Infosys & Wipro on Feb 15</span>
+          <span>NAAC A+ Re-accreditation achieved for 2024–29 cycle</span>
+          <span>HackAIT 2025 — National Hackathon · ₹5L Prize Pool · Register Now</span>
+          <span>NBA Accreditation confirmed for CSE, ECE & ME departments</span>
+          <span>New AI & ML Research Lab inaugurated on campus</span>
+          <span>International Student Exchange program with NTU Singapore</span>
+          <span>B.Tech Admissions 2025–26 Open — Apply before March 31</span>
+          <span>Campus Placement Drive: TCS, Infosys & Wipro on Feb 15</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero" id="home">
+    <div class="hero-pattern"></div>
+    <div class="hero-stripe"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-eyebrow">Ranked #12 in South India Engineering</div>
+        <h1>Excellence in<br><em>Engineering &</em><br>Technology</h1>
+        <p class="hero-desc">A premier AICTE-approved institution shaping engineers, researchers, and innovators through
+          world-class education, cutting-edge labs, and a 98% placement record.</p>
+        <div class="hero-btns">
+          <a href="#admissions" class="btn-white">Apply for 2025–26</a>
+          <a href="#departments" class="btn-ghost">Explore Programs</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="stat-card">
+          <div class="icon">🎓</div>
+          <div>
+            <div class="num">4,200+</div>
+            <div class="lbl">Students Enrolled</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">💼</div>
+          <div>
+            <div class="num">98%</div>
+            <div class="lbl">Placement Rate</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">🏢</div>
+          <div>
+            <div class="num">180+</div>
+            <div class="lbl">Recruiting Companies</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">🔬</div>
+          <div>
+            <div class="num">42+</div>
+            <div class="lbl">Research Labs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bottom-bar">
+    <div class="hero-bar-inner">
+      <div class="bar-item"><strong>Est. 2001</strong> · 24 Years</div>
+      <div class="bar-sep">|</div>
+      <div class="bar-item"><strong>42 Acres</strong> · Green Campus</div>
+      <div class="bar-sep">|</div>
+      <div class="bar-item"><strong>280+</strong> Faculty</div>
+      <div class="bar-sep">|</div>
+      <div class="bar-item"><strong>8</strong> B.Tech Programs</div>
+      <div class="bar-sep">|</div>
+      <div class="bar-item"><strong>Hyderabad</strong>, Telangana</div>
+    </div>
+  </div>
+
+  <div class="about-strip">
+    <div class="about-strip-inner">
+      <div class="about-item">
+        <div class="av">NAAC A+</div>
+        <div class="al">Accreditation</div>
+      </div>
+      <div class="about-item">
+        <div class="av">₹42 LPA</div>
+        <div class="al">Highest Package</div>
+      </div>
+      <div class="about-item">
+        <div class="av">18,000+</div>
+        <div class="al">Alumni Worldwide</div>
+      </div>
+      <div class="about-item">
+        <div class="av">ISO 9001</div>
+        <div class="al">Quality Certified</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="departments">
+    <div class="section-inner">
+      <div class="s-label">Academic Programs</div>
+      <h2 class="s-title">B.Tech Departments</h2>
+      <p class="s-sub">8 NBA-accredited disciplines with industry-aligned curricula, advanced labs, and dedicated
+        faculty from IITs, IISc & top universities.</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-icon">💻</div>
+          <h3>Computer Science & Engineering</h3>
+          <p>Algorithms, AI/ML, Cloud Computing, Full-Stack Dev & Cybersecurity.</p>
+          <div class="dept-meta"><span>🎓 120 seats</span><span>📅 4 years</span></div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-icon">🤖</div>
+          <h3>AI & Data Science</h3>
+          <p>Machine Learning, Deep Learning, Big Data, NLP & Computer Vision.</p>
+          <div class="dept-meta"><span>🎓 60 seats</span><span>📅 4 years</span></div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-icon">📡</div>
+          <h3>Electronics & Communication</h3>
+          <p>VLSI, Embedded Systems, IoT, Signal Processing & 5G Communications.</p>
+          <div class="dept-meta"><span>🎓 120 seats</span><span>📅 4 years</span></div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-icon">⚡</div>
+          <h3>Electrical & Electronics</h3>
+          <p>Power Systems, Smart Grids, Control Systems & Renewable Energy.</p>
+          <div class="dept-meta"><span>🎓 60 seats</span><span>📅 4 years</span></div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-icon">⚙️</div>
+          <h3>Mechanical Engineering</h3>
+          <p>Thermodynamics, Robotics, CAD/CAM, Manufacturing & Automotive.</p>
+          <div class="dept-meta"><span>🎓 120 seats</span><span>📅 4 years</span></div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-icon">🏗️</div>
+          <h3>Civil Engineering</h3>
+          <p>Structural Analysis, Transportation, Environmental & Construction Mgmt.</p>
+          <div class="dept-meta"><span>🎓 60 seats</span><span>📅 4 years</span></div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-icon">🔬</div>
+          <h3>Chemical Engineering</h3>
+          <p>Process Design, Biochemical Eng., Nanotechnology & Petroleum Refining.</p>
+          <div class="dept-meta"><span>🎓 60 seats</span><span>📅 4 years</span></div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-icon">🌐</div>
+          <h3>Information Technology</h3>
+          <p>Web Technologies, Networking, Database Systems, Cloud & DevOps.</p>
+          <div class="dept-meta"><span>🎓 60 seats</span><span>📅 4 years</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="admissions" class="section-alt">
+    <div class="section-inner">
+      <div class="s-label">Join Us</div>
+      <h2 class="s-title">Admissions 2025–26</h2>
+      <p class="s-sub">Seats via JEE Main, TS EAMCET, AP EAMCET or management quota. Application window closes March 31,
+        2025.</p>
+      <div class="adm-wrap">
+        <div class="adm-left">
+          <h2>How to Apply</h2>
+          <p>A simple five-step process from enquiry to enrolment. Seats are limited — apply early to secure your
+            preferred branch.</p>
+          <div class="steps">
+            <div class="step">
+              <div class="step-n">1</div>
+              <div>
+                <h4>Register Online</h4>
+                <p>Fill the application form with academic details</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-n">2</div>
+              <div>
+                <h4>Upload Documents</h4>
+                <p>10th, 12th marksheets, ID proof & photograph</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-n">3</div>
+              <div>
+                <h4>Counselling / Merit List</h4>
+                <p>Shortlisted based on JEE / EAMCET rank</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-n">4</div>
+              <div>
+                <h4>Fee Payment</h4>
+                <p>Online payment & seat confirmation</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-n">5</div>
+              <div>
+                <h4>Report to Campus</h4>
+                <p>Induction program & hostel allotment</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="adm-right">
+          <h3>Quick Enquiry</h3>
+          <div class="fg"><label>Full Name</label><input type="text" placeholder="e.g. Rahul Sharma" /></div>
+          <div class="fg"><label>Mobile</label><input type="tel" placeholder="+91 XXXXX XXXXX" /></div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="you@example.com" /></div>
+          <div class="fg"><label>Preferred Branch</label>
+            <select>
+              <option>Computer Science & Engineering</option>
+              <option>AI & Data Science</option>
+              <option>Electronics & Communication</option>
+              <option>Electrical & Electronics</option>
+              <option>Mechanical Engineering</option>
+              <option>Civil Engineering</option>
+              <option>Information Technology</option>
+            </select>
+          </div>
+          <div class="fg"><label>Entrance Exam</label>
+            <select>
+              <option>JEE Main</option>
+              <option>TS EAMCET</option>
+              <option>AP EAMCET</option>
+              <option>Management Quota</option>
+            </select>
+          </div>
+          <button class="submit-btn"
+            onclick="alert('Thank you! Our admissions team will contact you within 24 hours.')">Submit Enquiry
+            →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faculty">
+    <div class="section-inner">
+      <div class="s-label">Our Team</div>
+      <h2 class="s-title">Distinguished Faculty</h2>
+      <p class="s-sub">280+ faculty members holding PhDs from IITs, IISc and top international universities.</p>
+      <div class="faculty-grid">
+        <div class="fc">
+          <div class="fc-av" style="background:#f7eaed;color:#7b1c2e">DS</div>
+          <h4>Dr. Deepa Sharma</h4>
+          <div class="role">Professor & HOD</div>
+          <div class="tag">CSE · PhD IIT Delhi</div>
+        </div>
+        <div class="fc">
+          <div class="fc-av" style="background:#f3f0fb;color:#5b21b6">RK</div>
+          <h4>Dr. Rajesh Kumar</h4>
+          <div class="role">Associate Professor</div>
+          <div class="tag">AI/ML · PhD IISc</div>
+        </div>
+        <div class="fc">
+          <div class="fc-av" style="background:#ecfdf5;color:#065f46">SN</div>
+          <h4>Dr. Sunita Nair</h4>
+          <div class="role">Professor</div>
+          <div class="tag">ECE · PhD IIT Bombay</div>
+        </div>
+        <div class="fc">
+          <div class="fc-av" style="background:#fef3e2;color:#92400e">AM</div>
+          <h4>Dr. Arun Mishra</h4>
+          <div class="role">Professor & HOD</div>
+          <div class="tag">Mech · PhD IIT Madras</div>
+        </div>
+        <div class="fc">
+          <div class="fc-av" style="background:#fce7f3;color:#9d174d">PV</div>
+          <h4>Dr. Priya Verma</h4>
+          <div class="role">Asst. Professor</div>
+          <div class="tag">EEE · PhD NIT Warangal</div>
+        </div>
+        <div class="fc">
+          <div class="fc-av" style="background:#f7eaed;color:#7b1c2e">KT</div>
+          <h4>Prof. K. Ravi Teja</h4>
+          <div class="role">Senior Lecturer</div>
+          <div class="tag">Civil · M.Tech JNTU</div>
+        </div>
+        <div class="fc">
+          <div class="fc-av" style="background:#e8f0fb;color:#1e40af">MG</div>
+          <h4>Dr. Meena Gopal</h4>
+          <div class="role">Associate Professor</div>
+          <div class="tag">IT · PhD IIIT-H</div>
+        </div>
+        <div class="fc">
+          <div class="fc-av" style="background:#fff7ed;color:#c2410c">VB</div>
+          <h4>Dr. Vijay Bhat</h4>
+          <div class="role">Professor</div>
+          <div class="tag">Chemical · PhD BITS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="placements" class="section-maroon">
+    <div class="section-inner">
+      <div class="s-label" style="color:rgba(255,255,255,0.38)">Career Outcomes</div>
+      <h2 class="s-title" style="color:var(--white)">Placements & Internships</h2>
+      <p class="s-sub" style="color:rgba(255,255,255,0.45)">Our T&P Cell connects students with 180+ top companies.
+        Batch of 2024 set record-breaking numbers.</p>
+      <div class="pl-stats">
+        <div class="pl-stat">
+          <div class="val">98%</div>
+          <div class="key">Placement Rate</div>
+        </div>
+        <div class="pl-stat">
+          <div class="val">₹42 LPA</div>
+          <div class="key">Highest Package</div>
+        </div>
+        <div class="pl-stat">
+          <div class="val">₹8.6 LPA</div>
+          <div class="key">Average Package</div>
+        </div>
+        <div class="pl-stat">
+          <div class="val">180+</div>
+          <div class="key">Recruiters</div>
+        </div>
+      </div>
+      <div class="s-label" style="color:rgba(255,255,255,0.32);margin-bottom:1rem">Top Recruiters</div>
+      <div class="company-row">
+        <div class="chip">Google</div>
+        <div class="chip">Microsoft</div>
+        <div class="chip">Amazon</div>
+        <div class="chip">TCS</div>
+        <div class="chip">Infosys</div>
+        <div class="chip">Wipro</div>
+        <div class="chip">Cognizant</div>
+        <div class="chip">HCLTech</div>
+        <div class="chip">Accenture</div>
+        <div class="chip">IBM</div>
+        <div class="chip">Deloitte</div>
+        <div class="chip">Capgemini</div>
+        <div class="chip">Oracle</div>
+        <div class="chip">Bosch</div>
+        <div class="chip">Samsung R&D</div>
+        <div class="chip">Intel</div>
+        <div class="chip">Qualcomm</div>
+        <div class="chip">L&T Infotech</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="events" class="section-alt">
+    <div class="section-inner">
+      <div class="ev-grid">
+        <div>
+          <div class="s-label">Upcoming</div>
+          <h2 class="s-title">Events & Activities</h2>
+          <p class="s-sub">Hackathons, cultural fests, sports meets and placement drives — campus life is always
+            buzzing.</p>
+          <div class="ev-list">
+            <div class="ev-item">
+              <div class="ev-date">
+                <div class="day">15</div>
+                <div class="mon">Feb</div>
+              </div>
+              <div class="ev-info">
+                <h4>TCS & Wipro Placement Drive</h4>
+                <p>Pre-Placement Talk + Technical Rounds</p>
+              </div><span class="ev-tag t-place">Placement</span>
+            </div>
+            <div class="ev-item">
+              <div class="ev-date">
+                <div class="day">22</div>
+                <div class="mon">Feb</div>
+              </div>
+              <div class="ev-info">
+                <h4>HackAIT 2025 — National Hackathon</h4>
+                <p>48-hr coding marathon · ₹5L prize pool</p>
+              </div><span class="ev-tag t-tech">Tech</span>
+            </div>
+            <div class="ev-item">
+              <div class="ev-date">
+                <div class="day">07</div>
+                <div class="mon">Mar</div>
+              </div>
+              <div class="ev-info">
+                <h4>Aavaran — Cultural Fest 2025</h4>
+                <p>Music, Dance, Drama, Art & Fashion</p>
+              </div><span class="ev-tag t-cult">Cultural</span>
+            </div>
+            <div class="ev-item">
+              <div class="ev-date">
+                <div class="day">14</div>
+                <div class="mon">Mar</div>
+              </div>
+              <div class="ev-info">
+                <h4>Inter-College Sports Meet</h4>
+                <p>Cricket, Badminton, Football & Athletics</p>
+              </div><span class="ev-tag t-sport">Sports</span>
+            </div>
+            <div class="ev-item">
+              <div class="ev-date">
+                <div class="day">28</div>
+                <div class="mon">Mar</div>
+              </div>
+              <div class="ev-info">
+                <h4>IEEE Technical Symposium</h4>
+                <p>Paper presentations & project expo</p>
+              </div><span class="ev-tag t-tech">Tech</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="s-label">Notices</div>
+          <h2 class="s-title" style="font-size:2rem">Notice Board</h2>
+          <div class="nb" style="margin-bottom:1rem">
+            <h3>Academic <span class="badge">New</span></h3>
+            <div class="ni">
+              <div class="ni-dot" style="background:#2055b8"></div>
+              <div>
+                <p>Mid-semester examination schedule released for all departments</p>
+                <div class="nd">Jan 20, 2025</div>
+              </div>
+            </div>
+            <div class="ni">
+              <div class="ni-dot" style="background:#2055b8"></div>
+              <div>
+                <p>3rd year project submission deadline extended to February 5</p>
+                <div class="nd">Jan 18, 2025</div>
+              </div>
+            </div>
+            <div class="ni">
+              <div class="ni-dot" style="background:#2055b8"></div>
+              <div>
+                <p>New elective subjects for 4th year — register on student portal</p>
+                <div class="nd">Jan 15, 2025</div>
+              </div>
+            </div>
+          </div>
+          <div class="nb">
+            <h3>General <span class="badge">3</span></h3>
+            <div class="ni">
+              <div class="ni-dot" style="background:var(--maroon)"></div>
+              <div>
+                <p>Hostel fee payment due by January 31 — late fine applies</p>
+                <div class="nd">Jan 22, 2025</div>
+              </div>
+            </div>
+            <div class="ni">
+              <div class="ni-dot" style="background:var(--maroon)"></div>
+              <div>
+                <p>Student ID card renewal camp — Admin Block, Jan 25–28</p>
+                <div class="nd">Jan 21, 2025</div>
+              </div>
+            </div>
+            <div class="ni">
+              <div class="ni-dot" style="background:#047857"></div>
+              <div>
+                <p>Scholarship forms for SC/ST/OBC open till Feb 10</p>
+                <div class="nd">Jan 19, 2025</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="facilities">
+    <div class="section-inner">
+      <div class="s-label">Campus Life</div>
+      <h2 class="s-title">World-Class Facilities</h2>
+      <p class="s-sub">A 42-acre green campus designed for learning, research, sports and residential life.</p>
+      <div class="fac-grid">
+        <div class="fac-card">
+          <div class="fac-icon">🖥️</div>
+          <div>
+            <h4>Computer Labs</h4>
+            <p>800+ workstations, 24/7 access</p>
+          </div>
+        </div>
+        <div class="fac-card">
+          <div class="fac-icon">📚</div>
+          <div>
+            <h4>Digital Library</h4>
+            <p>50,000+ books, IEEE & Springer</p>
+          </div>
+        </div>
+        <div class="fac-card">
+          <div class="fac-icon">🔬</div>
+          <div>
+            <h4>Research Labs</h4>
+            <p>AI, IoT, VLSI, Robotics & Nano</p>
+          </div>
+        </div>
+        <div class="fac-card">
+          <div class="fac-icon">🏠</div>
+          <div>
+            <h4>Hostel</h4>
+            <p>Separate boys & girls, 2000+ beds</p>
+          </div>
+        </div>
+        <div class="fac-card">
+          <div class="fac-icon">🍽️</div>
+          <div>
+            <h4>Food Court</h4>
+            <p>Multi-cuisine mess, hygienic kitchen</p>
+          </div>
+        </div>
+        <div class="fac-card">
+          <div class="fac-icon">🏟️</div>
+          <div>
+            <h4>Sports Complex</h4>
+            <p>Cricket, Football, Basketball</p>
+          </div>
+        </div>
+        <div class="fac-card">
+          <div class="fac-icon">🏥</div>
+          <div>
+            <h4>Health Centre</h4>
+            <p>On-campus clinic + ambulance</p>
+          </div>
+        </div>
+        <div class="fac-card">
+          <div class="fac-icon">🚌</div>
+          <div>
+            <h4>Transport</h4>
+            <p>50+ buses, 80 km daily radius</p>
+          </div>
+        </div>
+        <div class="fac-card">
+          <div class="fac-icon">🌐</div>
+          <div>
+            <h4>High-Speed Wi-Fi</h4>
+            <p>10 Gbps campus-wide network</p>
+          </div>
+        </div>
+        <div class="fac-card">
+          <div class="fac-icon">🎭</div>
+          <div>
+            <h4>Auditorium</h4>
+            <p>1500-seat AC hall for events</p>
+          </div>
+        </div>
+        <div class="fac-card">
+          <div class="fac-icon">🏦</div>
+          <div>
+            <h4>Bank & ATM</h4>
+            <p>SBI branch on campus</p>
+          </div>
+        </div>
+        <div class="fac-card">
+          <div class="fac-icon">♿</div>
+          <div>
+            <h4>Accessible Campus</h4>
+            <p>Ramps, lifts, inclusive design</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="section-inner">
+      <div class="s-label">Campus Glimpses</div>
+      <h2 class="s-title">Life at AIT</h2>
+      <p class="s-sub">Vibrant, diverse, and full of opportunity — life here goes far beyond textbooks.</p>
+      <div class="gal-grid">
+        <div class="gi tall" style="background:#e8d0d5">
+          <div class="gi-emoji">🏛️</div>
+          <div class="gi-label">Main Building</div>
+        </div>
+        <div class="gi" style="background:#d5e8d5">
+          <div class="gi-emoji">🔬</div>
+          <div class="gi-label">Research Lab</div>
+        </div>
+        <div class="gi" style="background:#d5dce8">
+          <div class="gi-emoji">🎭</div>
+          <div class="gi-label">Cultural Fest</div>
+        </div>
+        <div class="gi" style="background:#e8e5d5">
+          <div class="gi-emoji">🏏</div>
+          <div class="gi-label">Sports Ground</div>
+        </div>
+        <div class="gi wide" style="background:#ead5db">
+          <div class="gi-emoji">🎓</div>
+          <div class="gi-label">Convocation 2024</div>
+        </div>
+        <div class="gi" style="background:#d5e8e5">
+          <div class="gi-emoji">💻</div>
+          <div class="gi-label">Hackathon</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-inner">
+      <div class="f-grid">
+        <div class="f-brand">
+          <span class="ft">Apex Institute of Technology</span>
+          <span class="fs">NAAC A+ · AICTE Approved · NBA Accredited · ISO 9001</span>
+          <p>Shaping engineers and innovators since 2001. A legacy of excellence, a future of limitless possibilities.
+          </p>
+          <div style="margin-top:1.25rem;font-size:0.8rem;color:rgba(255,255,255,0.32);line-height:1.9">
+            📍 Survey No. 123, Tech City Road, Hyderabad – 500032<br>
+            📞 +91-40-2345 6789 &nbsp;·&nbsp; 📱 +91 98765 43210<br>
+            📧 admissions@aithyderabad.ac.in
+          </div>
+        </div>
+        <div class="fc-col">
+          <h5>Academics</h5>
+          <ul>
+            <li><a href="#">B.Tech Programs</a></li>
+            <li><a href="#">M.Tech Programs</a></li>
+            <li><a href="#">Ph.D Research</a></li>
+            <li><a href="#">Academic Calendar</a></li>
+            <li><a href="#">Exam Results</a></li>
+            <li><a href="#">Syllabus</a></li>
+          </ul>
+        </div>
+        <div class="fc-col">
+          <h5>Campus</h5>
+          <ul>
+            <li><a href="#">Hostel</a></li>
+            <li><a href="#">Library</a></li>
+            <li><a href="#">Sports Facilities</a></li>
+            <li><a href="#">Health Centre</a></li>
+            <li><a href="#">Transport</a></li>
+            <li><a href="#">Campus Map</a></li>
+          </ul>
+        </div>
+        <div class="fc-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#">Student Portal</a></li>
+            <li><a href="#">Fee Payment</a></li>
+            <li><a href="#">Scholarship Portal</a></li>
+            <li><a href="#">Anti-Ragging Cell</a></li>
+            <li><a href="#">IQAC</a></li>
+            <li><a href="#">RTI Disclosures</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <p>© 2025 Apex Institute of Technology. All rights reserved.</p>
+        <div class="accreds">
+          <span class="accred">NAAC A+</span><span class="accred">AICTE</span><span class="accred">NBA</span><span
+            class="accred">UGC</span><span class="accred">ISO 9001</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CHATBOT BUTTON -->
+  <button class="cb-btn" id="cbBtn" onclick="toggleChat()" title="Chat with AIT Assistant">
+    <div class="cb-pulse"></div>
+    <div class="cb-badge" id="cbBadge">1</div>
+    <svg viewBox="0 0 24 24">
+      <path
+        d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" />
+    </svg>
+  </button>
+
+  <!-- CHAT WINDOW -->
+  <div class="cw" id="chatWindow">
+    <div class="ch">
+      <div class="ch-av">A</div>
+      <div class="ch-info">
+        <h4>AIT Assistant <span class="ch-status"></span></h4>
+        <p>Powered by Dialogflow · final-project-dnpt</p>
+      </div>
+      <button class="ch-close" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="cb-body" id="chatBody">
+      <div class="msg bot">👋 Welcome to <strong>Apex Institute of Technology</strong>!<br><br>I'm your AI assistant.
+        How can I help you today?</div>
+    </div>
+    <div class="qrs" id="qrs">
+      <button class="qr" onclick="sendQR('Tell me about admissions')">🎓 Admissions</button>
+      <button class="qr" onclick="sendQR('What is the fee structure')">💰 Fees</button>
+      <button class="qr" onclick="sendQR('List all departments')">📚 Departments</button>
+      <button class="qr" onclick="sendQR('Tell me about placements')">💼 Placements</button>
+      <button class="qr" onclick="sendQR('Hostel facilities')">🏠 Hostel</button>
+      <button class="qr" onclick="sendQR('Contact information')">📞 Contact</button>
+    </div>
+    <div class="ci-area">
+      <input class="ci" id="chatInput" type="text" placeholder="Ask anything about AIT..."
+        onkeypress="handleKey(event)" />
+      <button class="cs" id="sendBtn" onclick="sendMsg()">
+        <svg viewBox="0 0 24 24">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+        </svg>
+      </button>
+    </div>
+    <div class="cpow">Connected to <strong>Dialogflow</strong> · <span
+        style="color:var(--maroon);font-weight:600">final-project-dnpt</span></div>
+  </div>
+
+  <script>
+    // ── CONFIG: Change this to your backend URL when deployed ─────────
+    // Local development:  http://localhost:3000/api/chat
+    // Production:         https://your-server.com/api/chat
+    const BACKEND_URL = 'http://localhost:3000/api/chat';
+
+    const SESSION_ID = 'ait-' + Math.random().toString(36).substr(2, 9);
+
+    // ── Fallback responses (used if backend not running) ──────────────
+    const FB = {
+      admission: "📋 **Admissions 2025–26**\n\nEligibility: 60%+ in 10+2 with PCM\nExams Accepted: JEE Main / TS EAMCET / AP EAMCET\n\nProcess:\n1. Register online\n2. Upload documents\n3. Counselling / Merit list\n4. Fee payment\n5. Report to campus\n\nDeadline: March 31, 2025\n📞 +91-40-2345-6789",
+      fee: "💰 **Fee Structure 2025–26**\n\nCSE / AI&DS / IT: ₹1,20,000/year\nECE / EEE: ₹1,10,000/year\nMechanical / Civil: ₹1,00,000/year\n\nHostel: ₹75,000/year (food included)\n\nScholarships available for merit & SC/ST/OBC.",
+      dept: "📚 **B.Tech Departments:**\n\n• CSE — 120 seats\n• AI & Data Science — 60 seats\n• ECE — 120 seats\n• EEE — 60 seats\n• Mechanical — 120 seats\n• Civil — 60 seats\n• Chemical — 60 seats\n• IT — 60 seats\n\nAll NBA accredited, 4-year programs.",
+      place: "💼 **Placements 2024:**\n\n✅ 98% placement rate\n💰 Highest: ₹42 LPA\n📊 Average: ₹8.6 LPA\n🏢 180+ companies\n\nTop: Google, Microsoft, Amazon, TCS, Infosys, Wipro, IBM, Deloitte...",
+      hostel: "🏠 **Hostel:**\n\n✅ Separate boys & girls hostels\n✅ 2000+ beds, 24/7 security\n✅ Wi-Fi, hot water, laundry\n✅ Multi-cuisine food court\n\nFee: ₹75,000/year",
+      contact: "📞 **Contact AIT:**\n\n📍 Tech City Road, Hyderabad – 500032\n📞 +91-40-2345 6789\n📱 +91 98765 43210\n📧 admissions@aithyderabad.ac.in\n\n⏰ Mon–Sat, 9 AM – 5 PM"
+    };
+
+    function getFallback(t) {
+      const s = t.toLowerCase();
+      if (s.match(/admit|apply|join|process|enrol|eligib/)) return FB.admission;
+      if (s.match(/fee|cost|price|scholar|money|rupee/)) return FB.fee;
+      if (s.match(/dept|branch|course|program|cse|ece|mech|civil|it\b|eee|ai|list/)) return FB.dept;
+      if (s.match(/place|job|package|salary|recruit|hire|lpa/)) return FB.place;
+      if (s.match(/hostel|stay|room|accommodat|board|mess/)) return FB.hostel;
+      if (s.match(/contact|address|phone|email|location|reach/)) return FB.contact;
+      return "🤖 I can help with: Admissions · Fees · Departments · Placements · Hostel · Contact\n\nOr call us at 📞 +91-40-2345 6789";
+    }
+
+    // ── Dialogflow via backend ────────────────────────────────────────
+    async function askDialogflow(message) {
+      try {
+        const res = await fetch(BACKEND_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message, sessionId: SESSION_ID }),
+          signal: AbortSignal.timeout(6000)
+        });
+        if (!res.ok) throw new Error('backend_error');
+        const data = await res.json();
+        return data.reply || null;
+      } catch {
+        return null;
+      }
+    }
+
+    // ── UI helpers ────────────────────────────────────────────────────
+    function toggleChat() {
+      const w = document.getElementById('chatWindow');
+      w.classList.toggle('open');
+      document.getElementById('cbBadge').style.display = 'none';
+      if (w.classList.contains('open')) document.getElementById('chatInput').focus();
+    }
+
+    function addMsg(txt, sender) {
+      const b = document.getElementById('chatBody');
+      const m = document.createElement('div');
+      m.className = 'msg ' + sender;
+      m.innerHTML = txt.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      b.appendChild(m); b.scrollTop = b.scrollHeight;
+    }
+
+    function showTyping() {
+      const b = document.getElementById('chatBody');
+      const t = document.createElement('div');
+      t.className = 'msg typing'; t.id = 'typing';
+      t.innerHTML = '<div class="dot-anim"><span></span><span></span><span></span></div>';
+      b.appendChild(t); b.scrollTop = b.scrollHeight;
+    }
+
+    function hideTyping() {
+      const t = document.getElementById('typing');
+      if (t) t.remove();
+    }
+
+    async function sendMsg() {
+      const inp = document.getElementById('chatInput');
+      const txt = inp.value.trim(); if (!txt) return;
+      addMsg(txt, 'user'); inp.value = '';
+      inp.disabled = true; document.getElementById('sendBtn').disabled = true;
+      document.getElementById('qrs').style.display = 'none';
+      showTyping();
+      const reply = (await askDialogflow(txt)) || getFallback(txt);
+      hideTyping(); addMsg(reply, 'bot');
+      inp.disabled = false; document.getElementById('sendBtn').disabled = false;
+      inp.focus();
+    }
+
+    async function sendQR(txt) {
+      addMsg(txt, 'user');
+      document.getElementById('qrs').style.display = 'none';
+      document.getElementById('chatInput').disabled = true;
+      showTyping();
+      const reply = (await askDialogflow(txt)) || getFallback(txt);
+      hideTyping(); addMsg(reply, 'bot');
+      document.getElementById('chatInput').disabled = false;
+    }
+
+    function handleKey(e) { if (e.key === 'Enter') sendMsg(); }
+  </script>
+</body>
+
+</html>

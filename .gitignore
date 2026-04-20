@@ -1,0 +1,11 @@
+servicekey.json
+*.json
+!package.json
+!package-lock.json
+node_modules/
+.env
+.env.local
+.DS_Store
+.netlify
+dist/
+build/
